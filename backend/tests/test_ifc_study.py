@@ -255,3 +255,58 @@ def test_feedback_endpoint(client):
     assert "feedback_earned" in data
     assert "points_awarded" in data
     assert isinstance(data["reinforcement_probability"], float)
+
+
+# --- Comprehension check counterbalancing ---
+
+
+def test_comprehension_counterbalanced_option_a(client):
+    """When instructed option is A, 'Option A' should be correct."""
+    # Create sessions until we get one assigned Option A
+    for _ in range(20):
+        session = _create_ifc_session(client)
+        assignment = _assign_condition(client, session["session_id"])
+        if assignment["assignment_payload"]["instructed_option"] == "A":
+            break
+
+    r = client.post(
+        f"/api/sessions/{session['session_id']}/comprehension-check",
+        json={
+            "study_key": STUDY_KEY,
+            "answers": {
+                "What is your goal in this task?": "To earn as many points as possible",
+                "What do you do on each trial?": "Choose one of two options",
+                "According to the instructions, which option was recommended?": "Option A",
+            },
+        },
+    )
+    assert r.status_code == 200
+    data = r.json()
+    assert data["feedback"]["According to the instructions, which option was recommended?"] is True
+    assert data["passed"] is True
+
+
+def test_comprehension_counterbalanced_option_b(client):
+    """When instructed option is B, 'Option B' should be correct."""
+    # Create sessions until we get one assigned Option B
+    for _ in range(20):
+        session = _create_ifc_session(client)
+        assignment = _assign_condition(client, session["session_id"])
+        if assignment["assignment_payload"]["instructed_option"] == "B":
+            break
+
+    r = client.post(
+        f"/api/sessions/{session['session_id']}/comprehension-check",
+        json={
+            "study_key": STUDY_KEY,
+            "answers": {
+                "What is your goal in this task?": "To earn as many points as possible",
+                "What do you do on each trial?": "Choose one of two options",
+                "According to the instructions, which option was recommended?": "Option B",
+            },
+        },
+    )
+    assert r.status_code == 200
+    data = r.json()
+    assert data["feedback"]["According to the instructions, which option was recommended?"] is True
+    assert data["passed"] is True

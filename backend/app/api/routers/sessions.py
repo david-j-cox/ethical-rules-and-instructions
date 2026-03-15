@@ -27,7 +27,7 @@ from app.services import (
     questionnaire_service,
 )
 from app.studies import get_study_config
-from app.models.participant import ProlificLink, StudySession
+from app.models.participant import ProlificLink, StudySession, ConditionAssignment
 
 router = APIRouter(prefix="/api/sessions", tags=["sessions"])
 
@@ -108,12 +108,30 @@ def check_comprehension(
         raise HTTPException(status_code=404, detail="Study not found")
 
     questions = config.comprehension_questions
+
+    # Dynamically adjust correct answers based on condition assignment
+    # (e.g., counterbalanced instructed option)
+    assignment = (
+        db.query(ConditionAssignment)
+        .filter(ConditionAssignment.session_id == session_id)
+        .first()
+    )
+    instructed_option = None
+    if assignment and assignment.assignment_payload:
+        instructed_option = assignment.assignment_payload.get("instructed_option")
+
     feedback = {}
     correct = 0
     for q in questions:
         key = q["question"]
+        correct_answer = q["correct_answer"]
+
+        # Swap "Option A"/"Option B" if instructed option was counterbalanced
+        if instructed_option == "B" and correct_answer in ("Option A", "Option B"):
+            correct_answer = "Option B" if correct_answer == "Option A" else "Option A"
+
         submitted = data.answers.get(key, "")
-        is_correct = submitted == q["correct_answer"]
+        is_correct = submitted == correct_answer
         feedback[key] = is_correct
         if is_correct:
             correct += 1
