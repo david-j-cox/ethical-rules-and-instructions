@@ -7,6 +7,7 @@ from app.core.config import settings
 from app.db.base import Base
 from app.db.session import engine
 from app.api.routers import sessions, studies, admin
+from app.api.routers import ifc_study
 
 # Ensure all models are imported so tables can be created
 import app.models  # noqa: F401
@@ -35,6 +36,7 @@ app.add_middleware(
 app.include_router(sessions.router)
 app.include_router(studies.router)
 app.include_router(admin.router)
+app.include_router(ifc_study.router)
 
 
 @app.get("/api/health")

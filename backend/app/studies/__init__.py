@@ -1,7 +1,9 @@
 from app.studies.demo_study import DEMO_STUDY_CONFIG
+from app.studies.instruction_following_conflict import INSTRUCTION_FOLLOWING_CONFLICT_CONFIG
 
 STUDY_REGISTRY: dict[str, "StudyConfig"] = {
     "demo_study": DEMO_STUDY_CONFIG,
+    "instruction_following_conflict_v1": INSTRUCTION_FOLLOWING_CONFLICT_CONFIG,
 }
 
 

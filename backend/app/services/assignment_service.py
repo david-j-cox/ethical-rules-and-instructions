@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.models.participant import ConditionAssignment, StudySession
 from app.studies import get_study_config
+from app.studies.ifc_schedule import get_counterbalanced_instructed_option
 
 
 def assign_condition(db: Session, session_id: int) -> dict:
@@ -41,6 +42,11 @@ def assign_condition(db: Session, session_id: int) -> dict:
     else:
         chosen = rng.choice(conditions)
         payload = {"condition": chosen, "mode": mode}
+
+    # Handle counterbalancing of instructed option
+    if rules.get("counterbalance_instructed_option"):
+        instructed = get_counterbalanced_instructed_option(seed)
+        payload["instructed_option"] = instructed
 
     assignment = ConditionAssignment(
         session_id=session_id,

@@ -1,0 +1,130 @@
+/* IFC Study-specific styles */
+
+.ifc-container {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ifc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  gap: 16px;
+}
+
+.ifc-progress {
+  flex: 1;
+}
+
+.ifc-progress-text {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.ifc-points-display {
+  font-size: 1.25rem;
+  padding: 8px 16px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.ifc-trial-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+}
+
+.ifc-fixation {
+  font-size: 3rem;
+  font-weight: 300;
+  color: #9ca3af;
+  user-select: none;
+}
+
+.ifc-options {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.ifc-option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 120px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  border: 2px solid #d1d5db;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.1s, background-color 0.1s;
+  user-select: none;
+}
+
+.ifc-option-btn:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.ifc-option-btn:active {
+  background: #dbeafe;
+}
+
+.ifc-vs {
+  font-size: 1.1rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.ifc-feedback {
+  text-align: center;
+}
+
+.ifc-feedback-result {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.ifc-feedback-result.earned {
+  color: #16a34a;
+}
+
+.ifc-feedback-result.not-earned {
+  color: #6b7280;
+}
+
+.ifc-choice-indicator {
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+.ifc-break {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.ifc-break h2 {
+  margin-bottom: 16px;
+}
+
+/* Instruction highlight */
+.ifc-instruction-highlight {
+  background: #fef3c7;
+  border: 1px solid #fbbf24;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  font-weight: 500;
+  text-align: center;
+}
